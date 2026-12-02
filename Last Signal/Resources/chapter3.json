@@ -1,0 +1,299 @@
+[
+  {
+    "id": "splice",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "Carrier lost · retrying",
+        "voice": "system",
+        "outage": true
+      },
+      {
+        "text": "Back. The lower room is full of reels. I thought the labels were street names. They're the last places people were heard."
+      },
+      {
+        "text": "The spool from the desk has my mother's block capitals on the leader.",
+        "when": {
+          "flag": "spool"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Read the labels in order.",
+        "routes": [
+          {
+            "target": "sample"
+          }
+        ],
+        "reply": "One morning, twenty years ago. Every reel ends at the same minute.",
+        "effect": {
+          "calm": 1
+        },
+        "id": "splice.1"
+      },
+      {
+        "text": "Find the reel marked Vale.",
+        "routes": [
+          {
+            "target": "sample"
+          }
+        ],
+        "reply": "It's already threaded. Someone left the head warm.",
+        "effect": {
+          "danger": 1,
+          "trust": 1
+        },
+        "id": "splice.2"
+      }
+    ]
+  },
+  {
+    "id": "sample",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "A voice packet survived the splice. It's the boy from the ferry.",
+        "clue": "tape"
+      },
+      {
+        "text": "I know what comes after 'hands.' He's going to say they're covered in stars. That's what we called the white flecks on our nails."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Let him finish this time.",
+        "routes": [
+          {
+            "target": "eleven"
+          }
+        ],
+        "reply": "He says stars. Then a woman's voice talks right over him.",
+        "effect": {
+          "trust": 2,
+          "flag": "heard"
+        },
+        "id": "sample.1"
+      },
+      {
+        "text": "Count the silence before he speaks.",
+        "routes": [
+          {
+            "target": "eleven"
+          }
+        ],
+        "reply": "Eleven seconds. Even the room tone disappears.",
+        "effect": {
+          "flag": "counted",
+          "calm": 1
+        },
+        "id": "sample.2"
+      }
+    ]
+  },
+  {
+    "id": "eleven",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "There's an eleven-second hole in the transfer. Somebody stuck a strip of clear leader over a cut. I could join the two voices, or leave the empty time in."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Preserve the eleven seconds.",
+        "routes": [
+          {
+            "target": "orders"
+          }
+        ],
+        "reply": "Two pencil marks, eleven seconds apart. I won't let them close up.",
+        "effect": {
+          "flag": "gap"
+        },
+        "id": "eleven.1"
+      },
+      {
+        "text": "Join the voices for playback.",
+        "routes": [
+          {
+            "target": "orders"
+          }
+        ],
+        "reply": "It sounds like a single sentence now. I wish it didn't.",
+        "effect": {
+          "flag": "joined",
+          "danger": 1
+        },
+        "id": "eleven.2"
+      }
+    ]
+  },
+  {
+    "id": "orders",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "You hear an edit. I hear a wall coming down. Don't ask children to remember the water.",
+        "voice": "exchange"
+      },
+      {
+        "text": "Nell wasn't keeping people in here. She was keeping the tapes dry. But she hasn't said whose scissors made the cut."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Give Nell time to explain.",
+        "routes": [
+          {
+            "target": "sill"
+          }
+        ],
+        "reply": "She used to answer the municipal line. I believe that part.",
+        "effect": {
+          "trust": 1,
+          "calm": 1
+        },
+        "id": "orders.1"
+      },
+      {
+        "text": "Make a second copy first.",
+        "routes": [
+          {
+            "target": "sill"
+          }
+        ],
+        "reply": "The safety copy is in my pocket. Nell watches the bulge.",
+        "effect": {
+          "flag": "copy",
+          "danger": 1
+        },
+        "id": "orders.2"
+      }
+    ]
+  },
+  {
+    "id": "sill",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "Two ways to the pump hall. The sill outside is shorter. The service gallery has handrails, but every speaker down there is awake."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Use the sill above the water.",
+        "routes": [
+          {
+            "target": "sillwalk"
+          }
+        ],
+        "effect": {
+          "danger": 2
+        },
+        "id": "sill.1"
+      },
+      {
+        "text": "Take the service gallery.",
+        "routes": [
+          {
+            "target": "gallery"
+          }
+        ],
+        "effect": {
+          "calm": -1
+        },
+        "id": "sill.2"
+      }
+    ]
+  },
+  {
+    "id": "sillwalk",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "The sill ends over a gap. On the far wall, the plaster has kept a perfect outline of a staircase that washed away."
+      },
+      {
+        "text": "There's the ferry deck below me. The little handprints are just above the new waterline.",
+        "when": {
+          "flag": "wax"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Wait for Nell's board.",
+        "routes": [
+          {
+            "target": "drawdown"
+          }
+        ],
+        "reply": "She slid it across without looking down.",
+        "effect": {
+          "trust": 1,
+          "danger": -2
+        },
+        "id": "sillwalk.1"
+      },
+      {
+        "text": "Hand the handset across first.",
+        "routes": [
+          {
+            "target": "drawdown"
+          }
+        ],
+        "reply": "For a minute all you could hear was Nell breathing. I'm back.",
+        "effect": {
+          "flag": "entrusted",
+          "danger": -1
+        },
+        "id": "sillwalk.2"
+      }
+    ]
+  },
+  {
+    "id": "gallery",
+    "chapter": 3,
+    "lines": [
+      {
+        "text": "It's my voice coming out of the speakers. Younger, with a lisp. I'm asking for a blanket big enough for two."
+      },
+      {
+        "text": "The handprints I saw in the ferry wax were this small. A child would have to reach up to make them.",
+        "when": {
+          "flag": "wax"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Tell me about the second person.",
+        "routes": [
+          {
+            "target": "drawdown"
+          }
+        ],
+        "reply": "Eli. My little brother. That's whose hands I remember.",
+        "effect": {
+          "trust": 2
+        },
+        "id": "gallery.1"
+      },
+      {
+        "text": "Count the handrails with me.",
+        "routes": [
+          {
+            "target": "drawdown"
+          }
+        ],
+        "reply": "Seven, eight. At nine the voice was behind me.",
+        "effect": {
+          "calm": 2,
+          "danger": -1
+        },
+        "id": "gallery.2"
+      }
+    ]
+  }
+]

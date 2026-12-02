@@ -1,0 +1,288 @@
+[
+  {
+    "id": "drawdown",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "A gauge says DRAWDOWN SURVEY. The city is real. It's been under the reservoir for twenty years. The water was lowered for a single day."
+      },
+      {
+        "text": "This is my work order. I came back to record the streets before they went under again.",
+        "clue": "permit"
+      },
+      {
+        "text": "I found the dent in my helmet. I fell at the quay. That explains this morning. It doesn't explain why I erased the second name on the order."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Look for the pressure mark.",
+        "routes": [
+          {
+            "target": "order"
+          }
+        ],
+        "reply": "Nell signed below mine. We came here together.",
+        "effect": {
+          "trust": 1
+        },
+        "id": "drawdown.1"
+      },
+      {
+        "text": "Check when the water returns.",
+        "routes": [
+          {
+            "target": "order"
+          }
+        ],
+        "reply": "Automatic refill. The white buoy is upright now.",
+        "effect": {
+          "danger": -2
+        },
+        "id": "drawdown.2"
+      }
+    ]
+  },
+  {
+    "id": "order",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "Nell says the last ferry had one vacant seat. A dispatcher heard 'both collected' and released it. Eli was still on the post."
+      },
+      {
+        "text": "I made the report. I've been asking the tape who finished that sentence ever since.",
+        "voice": "exchange"
+      },
+      {
+        "text": "The carbon rubbing proves his collection was still open when she filed her report.",
+        "when": {
+          "flag": "carbon"
+        }
+      },
+      {
+        "text": "I heard my mother over Eli on the public tape. Nell says that tape is only half of a telephone call.",
+        "when": {
+          "flag": "heard"
+        }
+      },
+      {
+        "text": "The desk log has two calls eleven seconds apart. That's exactly the silence we counted.",
+        "when": {
+          "flag": "counted"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Let Nell hear the original call.",
+        "routes": [
+          {
+            "target": "consent"
+          }
+        ],
+        "reply": "She took her headphones off for the first time since we met.",
+        "effect": {
+          "trust": 1,
+          "flag": "shared"
+        },
+        "id": "order.1"
+      },
+      {
+        "text": "Ask what Mara herself remembers.",
+        "routes": [
+          {
+            "target": "consent"
+          }
+        ],
+        "reply": "I remember a hot seat. I remember wanting it. I was eight.",
+        "effect": {
+          "calm": -1,
+          "trust": 2
+        },
+        "id": "order.2"
+      }
+    ]
+  },
+  {
+    "id": "consent",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "Nell wants to play the call on every street speaker. If somebody outside hears it, it becomes testimony. Mara on a form is easy. My brother's voice is different."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Keep his voice off the public line.",
+        "routes": [
+          {
+            "target": "cabinet"
+          }
+        ],
+        "reply": "His words can stay ours until I decide.",
+        "effect": {
+          "flag": "private",
+          "trust": 2
+        },
+        "id": "consent.1"
+      },
+      {
+        "text": "Offer your own account instead.",
+        "routes": [
+          {
+            "target": "cabinet"
+          }
+        ],
+        "reply": "I can say what I saw. I can say where it ends.",
+        "effect": {
+          "flag": "witness",
+          "calm": 2
+        },
+        "id": "consent.2"
+      },
+      {
+        "text": "Send the whole transfer now.",
+        "routes": [
+          {
+            "target": "cabinet"
+          }
+        ],
+        "reply": "It's gone. Nell heard the first echo before I could pull the plug.",
+        "effect": {
+          "flag": "broadcast",
+          "trust": -2,
+          "danger": 2
+        },
+        "id": "consent.3"
+      }
+    ]
+  },
+  {
+    "id": "cabinet",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "Behind the pump panel is a tin marked RETURN. The lid is stuck fast with salt."
+      },
+      {
+        "text": "There's a groove in the tin the same width as the desk spool. I think the two were stored together.",
+        "when": {
+          "flag": "spool"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Free the tin while Nell watches.",
+        "routes": [
+          {
+            "target": "inside"
+          }
+        ],
+        "reply": "I worked around the edge with a spoon handle. There's a reel in a wax sleeve.",
+        "effect": {
+          "danger": 1
+        },
+        "id": "cabinet.1"
+      },
+      {
+        "text": "Ask Nell to open it herself.",
+        "routes": [
+          {
+            "target": "inside"
+          }
+        ],
+        "reply": "She knew exactly where the lid would give.",
+        "effect": {
+          "trust": 1,
+          "calm": 1
+        },
+        "id": "cabinet.2"
+      }
+    ]
+  },
+  {
+    "id": "inside",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "The sleeve says RETURN CHANNEL. This is what the dispatcher heard coming back, not what the public speakers played.",
+        "clue": "return"
+      },
+      {
+        "text": "There's room on my belt for the reel or the spare lamp. Water up to the second step."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Carry the return reel.",
+        "routes": [
+          {
+            "target": "lift"
+          }
+        ],
+        "reply": "Under my coat. I can feel the hub knocking against my ribs.",
+        "effect": {
+          "flag": "original",
+          "danger": 1
+        },
+        "id": "inside.1"
+      },
+      {
+        "text": "Take the lamp. Mark the shelf.",
+        "routes": [
+          {
+            "target": "lift"
+          }
+        ],
+        "reply": "The beam finds a yellow rail I would have missed in the dark.",
+        "effect": {
+          "danger": -2,
+          "calm": 1
+        },
+        "id": "inside.2"
+      }
+    ]
+  },
+  {
+    "id": "lift",
+    "chapter": 4,
+    "lines": [
+      {
+        "text": "The freight lift has hand power for one trip. There's a dry cradle for the books and a sling for Nell's bad leg. She's pretending it doesn't hurt."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Send Nell up in the sling.",
+        "routes": [
+          {
+            "target": "roof"
+          }
+        ],
+        "reply": "She's on the roof. I can hear her dragging the ladder into place.",
+        "effect": {
+          "flag": "nellUp",
+          "trust": 1,
+          "danger": -1
+        },
+        "id": "lift.1"
+      },
+      {
+        "text": "Lift the exchange records first.",
+        "routes": [
+          {
+            "target": "roof"
+          }
+        ],
+        "reply": "The books are safe. Nell and I will have to climb.",
+        "effect": {
+          "flag": "booksUp",
+          "danger": 2
+        },
+        "id": "lift.2"
+      }
+    ]
+  }
+]

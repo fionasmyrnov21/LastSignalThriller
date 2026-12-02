@@ -1,0 +1,137 @@
+{
+  "id": "orison.1",
+  "start": "wake",
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Dead Air",
+      "location": "Orison waterfront",
+      "file": "chapter1"
+    },
+    {
+      "id": 2,
+      "title": "The Night Desk",
+      "location": "North Exchange",
+      "file": "chapter2"
+    },
+    {
+      "id": 3,
+      "title": "Eleven Seconds",
+      "location": "Transfer gallery",
+      "file": "chapter3"
+    },
+    {
+      "id": 4,
+      "title": "Return Channel",
+      "location": "Pump hall",
+      "file": "chapter4"
+    },
+    {
+      "id": 5,
+      "title": "High Water",
+      "location": "Receiver mast",
+      "file": "chapter5"
+    }
+  ],
+  "clues": [
+    {
+      "id": "mast",
+      "code": "01",
+      "title": "Mast photograph",
+      "kind": "image",
+      "detail": "The tower light is burning above an empty waterfront. A row of flats sits below the high-water stain.",
+      "payload": "Mast",
+      "chapter": 1
+    },
+    {
+      "id": "fix",
+      "code": "02",
+      "title": "Survey fix",
+      "kind": "location",
+      "detail": "A brass survey nail marks the old tram stop. This inland position puts the waterfront inside a reservoir basin.",
+      "payload": "54.2716° N   02.4083° W",
+      "chapter": 1
+    },
+    {
+      "id": "ledger",
+      "code": "03",
+      "title": "Berth ledger",
+      "kind": "document",
+      "detail": "Two entries share one surname. Pressure marks from a missing sheet survive below the blue pencil.",
+      "payload": "NORTH EXCHANGE\nBERTH 02    VALE, M.\nBERTH 03    VALE, E.\nSTATUS      OPEN",
+      "chapter": 2
+    },
+    {
+      "id": "tape",
+      "code": "04",
+      "title": "Mooring call",
+      "kind": "audio",
+      "detail": "The same boy can be heard at the ferry post and on this transfer. A breath precedes the final word.",
+      "payload": "Mari, look at my hands. Look. They are covered in stars.",
+      "chapter": 3,
+      "recording": "mooring-voice"
+    },
+    {
+      "id": "permit",
+      "code": "05",
+      "title": "Drawdown permit",
+      "kind": "document",
+      "detail": "A single-day recording permit identifies Mara as a returning field recordist. The refill was scheduled before she arrived.",
+      "payload": "MUNICIPAL WATER BOARD\nACCESS     SINGLE TIDE\nWORK       FIELD RECORDING\nRETURN     WHITE BUOY",
+      "chapter": 4
+    },
+    {
+      "id": "return",
+      "code": "06",
+      "title": "Return reel",
+      "kind": "audio",
+      "detail": "A separate recording of the dispatcher’s receiver. The original timing survives on its leader.",
+      "payload": "Return head. Monitoring position two. Hold this line for the eastern launch.",
+      "chapter": 4,
+      "recording": "return-voice"
+    }
+  ],
+  "endings": [
+    {
+      "id": "shore",
+      "title": "Landfall",
+      "type": "Rescue",
+      "summary": "Two witnesses reach the launch. Mara chooses what her brother’s voice will mean.",
+      "symbol": "sun.horizon"
+    },
+    {
+      "id": "loss",
+      "title": "Dead carrier",
+      "type": "Loss",
+      "summary": "The roof gives way before the rescue line reaches it. The intake returns one handset.",
+      "symbol": "waveform.slash"
+    },
+    {
+      "id": "paper",
+      "title": "Carbon copy",
+      "type": "Closure",
+      "summary": "The survivors file a corrected report. The missing voice stays in an unopened case.",
+      "symbol": "doc.on.doc"
+    },
+    {
+      "id": "keeper",
+      "title": "Night operator",
+      "type": "Vigil",
+      "summary": "Mara takes the high platform and keeps the exchange open under her own name.",
+      "symbol": "phone.connection"
+    },
+    {
+      "id": "minute",
+      "title": "The other shore",
+      "type": "Secret",
+      "summary": "Eleven missing seconds point to a second boat and a register on the eastern shore.",
+      "symbol": "water.waves"
+    }
+  ],
+  "contact": {
+    "anonymous": "Unknown sender",
+    "identified": "Mara Vale",
+    "identityFlag": "identified",
+    "relay": "North Exchange"
+  }
+}
