@@ -1,0 +1,304 @@
+[
+  {
+    "id": "wake",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "Is anyone there? Please... I don't know where I am."
+      },
+      {
+        "text": "All the windows are open. I can hear a phone ringing in every flat except the one above me."
+      }
+    ],
+    "choices": [
+      {
+        "text": "I'm here. Take a breath.",
+        "routes": [
+          {
+            "target": "frame"
+          }
+        ],
+        "reply": "Okay. There. One breath that belongs to me.",
+        "effect": {
+          "trust": 2,
+          "calm": 1
+        },
+        "id": "wake.1"
+      },
+      {
+        "text": "Show me what you can see.",
+        "routes": [
+          {
+            "target": "frame"
+          }
+        ],
+        "reply": "The handset has a camera. Hold on.",
+        "effect": {
+          "danger": -1
+        },
+        "id": "wake.2"
+      },
+      {
+        "text": "Get out of the street.",
+        "routes": [
+          {
+            "target": "frame"
+          }
+        ],
+        "reply": "Under the awning now. Whatever's ringing can wait.",
+        "effect": {
+          "calm": -1,
+          "danger": -1
+        },
+        "id": "wake.3"
+      }
+    ]
+  },
+  {
+    "id": "frame",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "I took this from the quay. That tower is the only thing with a light on.",
+        "clue": "mast"
+      },
+      {
+        "text": "The pavement is furred with shells. They crunch even when I stand still."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Follow the tram rails.",
+        "routes": [
+          {
+            "target": "tram"
+          }
+        ],
+        "effect": {
+          "flag": "rails",
+          "danger": 1
+        },
+        "id": "frame.1"
+      },
+      {
+        "text": "Look in the ticket booth.",
+        "routes": [
+          {
+            "target": "booth"
+          }
+        ],
+        "effect": {
+          "trust": 1
+        },
+        "id": "frame.2"
+      }
+    ]
+  },
+  {
+    "id": "tram",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "The last car has curtains. Somebody stitched them out of house numbers. A little brass punch is tied to the driver's seat."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Take the ticket punch.",
+        "routes": [
+          {
+            "target": "bell"
+          }
+        ],
+        "reply": "In my coat pocket. It leaves a crescent in my thumb.",
+        "effect": {
+          "flag": "punch"
+        },
+        "id": "tram.1"
+      },
+      {
+        "text": "Leave it. Mark this stop.",
+        "routes": [
+          {
+            "target": "bell"
+          }
+        ],
+        "reply": "I drew a circle in the salt. We can find our way back.",
+        "effect": {
+          "calm": 2
+        },
+        "id": "tram.2"
+      }
+    ]
+  },
+  {
+    "id": "booth",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "A child's red mitten hangs on the hook for lost keys. Under it, a ticket punch swings from a cord. The booth smells of the sea."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Keep the punch with you.",
+        "routes": [
+          {
+            "target": "bell"
+          }
+        ],
+        "reply": "It's heavy enough to feel real. That's something.",
+        "effect": {
+          "flag": "punch"
+        },
+        "id": "booth.1"
+      },
+      {
+        "text": "Leave the booth as you found it.",
+        "routes": [
+          {
+            "target": "bell"
+          }
+        ],
+        "reply": "The cord is still moving. I'm outside now.",
+        "effect": {
+          "danger": -1,
+          "trust": 1
+        },
+        "id": "booth.2"
+      }
+    ]
+  },
+  {
+    "id": "bell",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "Three bells. A woman on the public address says my name, only the last syllable is my mother's voice."
+      },
+      {
+        "text": "She's asking me to confirm collection."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Let the call ring out.",
+        "routes": [
+          {
+            "target": "grid"
+          }
+        ],
+        "reply": "It stopped on the fourth ring. I can hear the wind again.",
+        "effect": {
+          "flag": "quiet",
+          "calm": 1
+        },
+        "id": "bell.1"
+      },
+      {
+        "text": "Answer with a made-up name.",
+        "routes": [
+          {
+            "target": "grid"
+          }
+        ],
+        "reply": "I said June. The next speaker said June before I finished.",
+        "effect": {
+          "flag": "alias",
+          "danger": 2
+        },
+        "id": "bell.2"
+      }
+    ]
+  },
+  {
+    "id": "grid",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "There's a survey nail in the curb. My handset picked up its position.",
+        "clue": "fix"
+      },
+      {
+        "text": "The tide mark on the wall is above the upstairs curtains. There's an arrow to a place called North Exchange."
+      },
+      {
+        "text": "The fourth ring never came. I can make out a second bell from the exchange itself.",
+        "when": {
+          "flag": "quiet"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "text": "Listen at the exchange door.",
+        "routes": [
+          {
+            "target": "name"
+          }
+        ],
+        "reply": "I hear a pencil rolling back and forth. Someone is in there.",
+        "effect": {
+          "danger": -1
+        },
+        "id": "grid.1"
+      },
+      {
+        "text": "Knock so they know you're real.",
+        "routes": [
+          {
+            "target": "name"
+          }
+        ],
+        "reply": "The pencil stopped. Someone knocked once from below.",
+        "effect": {
+          "trust": 1,
+          "danger": 1
+        },
+        "id": "grid.2"
+      }
+    ]
+  },
+  {
+    "id": "name",
+    "chapter": 1,
+    "lines": [
+      {
+        "text": "A plastic badge in my lining says MARA VALE. The photograph has my crooked front tooth."
+      },
+      {
+        "text": "Will you use it if I go quiet? My name, I mean."
+      }
+    ],
+    "choices": [
+      {
+        "text": "Mara. I'll keep saying it.",
+        "routes": [
+          {
+            "target": "window"
+          }
+        ],
+        "reply": "Thank you. I thought it might sound strange. It doesn't.",
+        "effect": {
+          "flag": "identified",
+          "trust": 2
+        },
+        "id": "name.1"
+      },
+      {
+        "text": "Only if you ask me to.",
+        "routes": [
+          {
+            "target": "window"
+          }
+        ],
+        "reply": "I'm asking now. Mara, please.",
+        "effect": {
+          "flag": "identified",
+          "calm": 2
+        },
+        "id": "name.2"
+      }
+    ]
+  }
+]
